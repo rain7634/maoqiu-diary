@@ -1,0 +1,65 @@
+.life{max-width:860px;margin:0 auto;padding-bottom:60px;overflow-wrap:anywhere;color:#edf4fa}
+.life h1{font-size:clamp(24px,3vw,36px);margin:12px 0 16px;line-height:1.3}
+.life h2{font-size:18px;margin:0}
+.life small,.sample,.life p{color:#abb7c8;line-height:1.8}
+.life a,.life button,.life summary,.quiet-links>*{color:inherit;background:none;cursor:pointer;text-decoration:none;border:0;font:inherit}
+.life-cover,.vault,.life-tip{display:block;padding:25px 30px;border-radius:26px;box-shadow:inset 0 1px #ffffff30,0 16px 44px #0002;background:linear-gradient(115deg,#ffffff12,#ffffff06);border:1px solid #ffffff14;margin-bottom:22px}
+.life .life-cover{display:flex;align-items:center;justify-content:space-between;background:radial-gradient(ellipse at 85% 120%,#45847e88,transparent 52%),linear-gradient(120deg,#26344a,#171c2c 58%,#283d41)}
+.life-cover a,.life .life-tip{font-size:14px;color:#b4f5d9}
+.life-row,.life-filter,.quiet-links{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.life-row>*{min-width:0}
+.life-tools{position:relative;font-size:14px;color:#b8cad7}
+.life-tools nav{position:absolute;z-index:3;top:30px;right:0;width:205px;display:grid;background:#1c2331;border:1px solid #ffffff24;border-radius:18px;box-shadow:0 12px 32px #0006;padding:10px}
+.life-tools a,.quiet-links>*{padding:10px;border-radius:12px}
+.life-filter{margin:18px 0}
+.life-filter button,.quiet-links>*{font-size:14px;padding:9px 15px;border-radius:30px;background:#ffffff0c;flex:none}
+.quiet-links{justify-content:start;flex-wrap:wrap}
+.pet-pop .quiet-links{color:#655747;gap:4px}
+.pet-pop .quiet-links>*{background:#eee4d8;padding:8px;font-size:13px}
+.life-filter button[aria-pressed=true],.life-tools a:hover,.life .btn-primary,.quiet-links>*:hover{background:#baf7de;color:#142622}
+.life-filter input,.life-row input{min-width:0;width:100%;flex:1}
+.life-filter input{max-width:210px;margin-left:auto}
+.life input{border-radius:16px;padding:10px 14px;color:#fff;max-width:100%}
+#days h3{font-size:13px;letter-spacing:1px;color:#9dacbc;font-weight:500;margin:28px 0 8px}
+#days article{display:grid;grid-template-columns:82px 1fr 36px;align-items:center;padding:16px;background:#ffffff08;border-bottom:1px solid #ffffff0e}
+#days h3+article{border-radius:16px 16px 0 0}
+#days article:has(+h3),#days article:last-child{border-bottom-left-radius:16px;border-bottom-right-radius:16px}
+#days article>span{font-size:13px;color:#aee8da}
+#days article b{font-weight:500;white-space:pre-line}
+#days article p{margin:4px 0;font-size:14px}
+#days article small{display:block;font-size:12px}
+#days article>:last-child{font-size:22px;text-align:center;color:#98a9bd}
+.vault details,.more-pet{margin:18px 0}
+.vault summary,.more-pet summary{cursor:pointer}
+[data-form=capture] :is(input,select){border-radius:12px;padding:10px;border:1px solid #8885}
+[data-form=capture] label:not([hidden]){display:block;margin:12px 0}
+[data-form=capture] textarea{width:100%}
+#modalRoot .modal-overlay{z-index:10000}
+.top-actions button[data-action=capture]{white-space:nowrap;background:#bcf5df;color:#132620;border-radius:25px;padding:8px 14px;cursor:pointer}
+.pet-switch{flex-wrap:nowrap;overflow-x:auto;min-width:0}
+.pet-switch>*{flex:none}
+@media(max-width:700px){
+.life-cover,.vault,.life-tip{padding:18px;border-radius:20px}
+.life-cover canvas{max-width:86px;max-height:86px}
+.life-filter{gap:5px}
+.life-filter button,.quiet-links>*{padding:8px 10px;font-size:13px}
+#days article{grid-template-columns:62px 1fr 26px;padding:12px;font-size:14px}
+.route-health .top-actions{display:flex}
+.route-health .top-actions a{display:none}
+.top-actions button[data-action=capture]{padding:7px 10px}
+}
+
+.life .life-filter input{max-width:210px}
+.life .life-review{margin:12px 0;background:#ffffff08;border-radius:15px;padding:14px}
+.life .life-review p,.life .vault p{white-space:pre-wrap;margin:12px 0;font-size:14px}
+.life .vault .quiet-links>*{background:#ffffff10}
+.life .vault .quiet-links>*:hover{background:#baf7de}
+body:not(.route-health) .top-actions a[href="#/reminders"]{min-width:38px}
+.life .life-cover button{color:#b4f5d9;text-align:left;font-size:14px}
+
+#modalRoot .modal{max-height:90dvh;overflow:auto}
+#modalRoot summary{margin-bottom:15px}
+#modalRoot .modal-title{font-size:21px;margin-bottom:22px}
+#modalRoot .modal-actions{margin-top:22px}
+.top-actions .top-btn .ico-slot{display:inline-flex}
+@media(max-width:700px){.top-actions .top-btn .ico-slot{width:18px;height:18px}.top-actions{flex:none}.pet-switch{flex:1}.nav-item{flex:none}}

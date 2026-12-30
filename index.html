@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta name="theme-color" content="#07090e">
+<link rel="icon" href="assets/paw192.png">
+<link rel="apple-touch-icon" href="assets/paw192.png">
+<script>if(location.protocol.startsWith("http")){const manifest=document.createElement("link");manifest.rel="manifest";manifest.href="garden.webmanifest";document.head.appendChild(manifest)}</script>
+<title>毛球日记 · 宠物健康手账</title>
+<link rel="stylesheet" href="css/styles.css?v=pearl23">
+<link rel="stylesheet" href="css/jungle.css?v=pearl23">
+<link rel="stylesheet" href="css/album.css?v=pearl23">
+<link rel="stylesheet" href="css/life.css?v=pearl23">
+<link rel="stylesheet" href="css/portal.css?v=pearl23">
+<link rel="stylesheet" href="css/obsidian.css?v=pearl23"><link rel="stylesheet" href="css/studio.css?v=pearl23">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+   <filter id="polar" color-interpolation-filters="sRGB">
+     <feColorMatrix values=".24 .72 .06 0 0   .87 .16 .37 0 0   .04 .17 .93 0 0   0 0 0 1 0"/>
+   </filter>
+ </defs>
+</svg>
+<div class="app">
+  <aside class="sidebar" id="appMenu">
+    <a class="brand" href="#/entry" aria-label="毛球日记 · 返回启动页"><strong>毛球日记</strong></a>
+    <nav class="nav" id="nav" aria-label="主导航"></nav>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="pet-switch" id="petSwitch"></div>
+      <div class="top-actions">
+        <button class="top-btn" data-action="capture">＋ 记一笔</button>
+        <a class="top-btn" href="#/reminders" title="提醒" aria-label="提醒">
+          <span class="ico-slot" data-ico="bell"></span>
+          <span>提醒</span>
+          <em class="badge" id="reminderCount" style="display:none"></em>
+        </a>
+      </div>
+    </header>
+    <main id="view" class="view"></main>
+  </div>
+</div>
+
+<div id="modalRoot"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="js/seed.js?v=pearl23"></script>
+<script src="js/household.js?v=pearl23"></script>
+<script src="js/store.js?v=pearl23"></script>
+<script src="js/nutrition.js?v=pearl23"></script>
+<script src="js/charts.js?v=pearl23"></script>
+<script src="js/ui.js?v=pearl23"></script>
+<script src="js/ai.js?v=pearl23"></script>
+<script src="js/views-core.js?v=pearl23"></script>
+<script src="js/views-food.js?v=pearl23"></script>
+<script src="js/views-extra.js?v=pearl23"></script>
+<script src="vendor/catcursor/animals.js?v=life1"></script>
+<script src="js/room-icons.js?v=pearl23"></script>
+<script src="js/room-env.js?v=pearl23"></script>
+<script src="js/garden.js?v=pearl23"></script>
+<script src="js/pet-link.js?v=pearl23"></script>
+<script src="js/yard.js?v=pearl23"></script>
+<script src="js/field-pet.js?v=pearl23"></script>
+<script src="js/field-walk.js?v=pearl23"></script>
+<script src="js/meadow.js?v=pearl23"></script>
+<script src="js/avatar-room.js?v=pearl23"></script>
+<script src="js/life.js?v=pearl23"></script>
+<script src="js/family.js?v=pearl23"></script><script src="js/portal.js?v=pearl23"></script><script src="js/album-art.js?v=pearl23"></script><script src="js/album.js?v=pearl23"></script><script src="js/optics.js?v=pearl23"></script><script src="js/listed.js?v=pearl23"></script><script src="js/market.js?v=pearl23"></script><script src="js/details.js?v=pearl23"></script><script src="js/studio.js?v=pearl23"></script><script src="js/app.js?v=pearl23"></script>
+<script>
+if(location.protocol.startsWith('http') && 'serviceWorker' in navigator)
+  navigator.serviceWorker.register('./offline.js').catch(()=>console.warn('暂时无法启用离线缓存'))
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
+

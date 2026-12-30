@@ -1,0 +1,27 @@
+# Fly.io 部署配置（可选：仅当需要把 server.cjs 联机后端也放到公网时使用）
+# 使用前：fly launch --no-deploy（按提示改名）→ fly volumes create maoqiu_data --size 1 → fly secrets set ... → fly deploy
+app = "maoqiu-diary-api"
+primary_region = "nrt"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  PET_HOST = "0.0.0.0"
+  PORT = "4176"
+  PET_DB = "/data/garden.sqlite"
+
+[http_service]
+  internal_port = 4176
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[mounts]]
+  source = "maoqiu_data"
+  destination = "/data"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"

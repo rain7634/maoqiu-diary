@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>毛球日记 · 桌面陪伴</title>
+<style>
+html,body{height:100%}body{margin:0;background:linear-gradient(#d1e9eb,#fff4cf 68%,#cbdf9b);font:14px system-ui;color:#375447;text-align:center;overflow:hidden}
+canvas{position:fixed;inset:0;touch-action:none}p{position:fixed;bottom:0;width:100%;pointer-events:none}strong{position:relative;top:16px;font-size:16px}
+</style><strong></strong><canvas></canvas><p>移动鼠标逗它 · 点一下摸摸</p>
+<script src="js/seed.js"></script><script src="js/store.js"></script><script src="vendor/catcursor/animals.js"></script>
+<script>window.Forms={};window.Views={};window.Actions={};</script><script src="js/garden.js"></script>
+<script>
+Store.load();
+const pet=Store.activePet(),look=Garden.read(pet).look;
+CatRig.coat=Garden.palette('desktop',look);
+document.querySelector('strong').textContent=pet.name;
+const cv=document.querySelector('canvas'),ctx=cv.getContext('2d');
+let ctrl,last=0;
+function resize(){
+ const dpr=Math.min(2,window.devicePixelRatio);
+ cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;
+ cv.style.width=innerWidth+'px';cv.style.height=innerHeight+'px';ctx.scale(dpr,dpr);
+ const scale=Math.min(innerWidth/220,innerHeight/205,2.1)*look.size;
+ ctrl=CatController.create({x:innerWidth/2,y:innerHeight*.68,scale});
+ ctrl.setBounds(innerWidth,innerHeight);
+}
+onresize=resize;resize();
+cv.onpointermove=e=>ctrl.pointerMove(Math.max(innerWidth*.29,Math.min(innerWidth*.71,e.clientX)),Math.max(innerHeight*.56,Math.min(innerHeight*.79,e.clientY)),performance.now());
+cv.onpointerdown=e=>ctrl.press('left',e.clientX,e.clientY,performance.now());
+function draw(now){
+ const p=ctrl.update(Math.min(.05,(now-last)/1000),now);last=now;
+ ctx.clearRect(0,0,innerWidth,innerHeight);
+ CatRig.draw(ctx,p.pose,{x:p.x,y:p.y,scale:p.scale});requestAnimationFrame(draw);
+}requestAnimationFrame(draw);
+</script></html>
+

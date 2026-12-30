@@ -1,0 +1,29 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>html,body{margin:0;background:transparent}canvas{display:block}</style>
+<canvas id="c"></canvas>
+<script src="../vendor/catcursor/animals.js"></script>
+<script>
+var q = new URLSearchParams(location.search);
+var K = parseFloat(q.get('k') || '4');
+var coat = q.get('coat') || 'orange';
+var W = 1280, H = 720;
+var cv = document.getElementById('c');
+cv.width = W * K; cv.height = H * K;
+var ctx = cv.getContext('2d');
+CatRig.coat = coat;
+var cat = CatController.create({ x: 640, y: 600, scale: 1.85 });
+cat.setBounds(W, H);
+cat.pointerMove(640, 600, performance.now());
+var last = performance.now();
+function tick(now) {
+  var dt = Math.min(.05, Math.max(.001, (now - last) / 1000)); last = now;
+  try { var p = cat.update(dt, now); } catch (e) { console.log('updErr', e.message); return; }
+  ctx.setTransform(K, 0, 0, K, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+  CatRig.draw(ctx, p.pose, { x: p.x, y: p.y, scale: p.scale, view: [0, 0, W, H] });
+  window.__p = p;
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+</script>

@@ -1,0 +1,61 @@
+.route-entry{overflow:hidden}.route-entry :is(.sidebar,.topbar){display:none!important}
+.arrival{position:fixed;inset:0;height:100dvh;overflow:hidden;isolation:isolate;color:white;background:#17120e;font:14px/1.5 "Microsoft YaHei",sans-serif}
+.arrival img,.arrival:before,.arrival:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.arrival .hills{z-index:-3;animation:land 12s ease-out forwards}
+@keyframes land{to{transform:scale(1.06)}}
+.arrival:before{content:"";z-index:-2;background:linear-gradient(#17120e24,transparent 22% 51%,#17120e88 83%,#100c09e8)}
+.arrival .beyond{opacity:0;z-index:-1;transition:opacity .45s,transform 1s cubic-bezier(.7,0,.3,1)}
+.arrival header,.arrival nav,.arrival strong{display:flex;align-items:center;gap:10px}
+.arrival header{position:absolute;top:2.2%;left:2.2%;right:2.2%;justify-content:space-between;z-index:2}
+.arrival strong{font-size:17px;letter-spacing:.05em}
+.arrival a,.arrival button{font:inherit;text-decoration:none;border:0;cursor:pointer;background:transparent;color:white;display:inline-block;padding:12px 23px;border-radius:99px}
+.arrival nav{border-radius:99px;backdrop-filter:blur(14px);background:#ffffff26;border:1px solid #ffffff29}
+.arrival nav{position:absolute;left:50%;transform:translateX(-50%);padding:3px;gap:1px}
+.arrival nav a{padding:9px 19px;font-size:13px}
+.arrival nav a:first-child{background:white;color:#181817}
+
+.arrival :focus-visible{outline:2px solid white;outline-offset:4px}
+.arrival .door{
+ position:absolute;left:50%;top:51%;width:min(24vw,39dvh);height:59%;
+ border-radius:clamp(19px,1.9vw,40px);padding:0;isolation:isolate;
+ transform:translate(-50%,-50%) perspective(1800px) rotateY(13deg);
+ box-shadow:0 0 4px #ffffffcf,0 0 23px 3px #fff5e68f,0 0 74px #ffd3a261;
+ transition:transform .65s,box-shadow .5s;
+}
+.door .pane{position:absolute;inset:0;overflow:hidden;border-radius:inherit}
+.door img{transform:scale(1.15);object-position:50% 60%;filter:saturate(.84) brightness(1.1) contrast(.94)}
+.door .pane:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(#ffdaab75,#ffc37a38 50%,transparent)}
+.door:after{
+ content:"";position:absolute;inset:0;border-radius:inherit;z-index:2;
+ box-shadow:inset 0 0 0 1.6px #ffffffbe,inset 3px 4px 7px #ffffff94,inset -3px -4px 7px #fff2cc75,inset 0 0 22px #ffeadd6b;
+ background:linear-gradient(125deg,#ffffff70,transparent 22%,#fff1 29%,transparent 29.5% 77%,#fff2 96%),
+ linear-gradient(120deg,#ffffff12,transparent 55%);
+ transition:box-shadow .4s;pointer-events:none;
+}
+.door .pane:after{content:"";position:absolute;inset:5px;border-radius:calc(clamp(19px,1.9vw,40px) - 5px);border:1px solid #ffffff54;box-shadow:0 0 4px #54452f45;z-index:2}
+.door canvas{z-index:1;position:absolute;bottom:5%;width:108%;left:-4%;height:auto;filter:drop-shadow(0 6px 7px #6525003d)}
+.door i{position:absolute;left:24%;width:52%;height:5%;bottom:15%;border-radius:100%;background:#51220188;filter:blur(8px)}
+.door:hover{transform:translate(-50%,-50%) perspective(1800px) rotateY(4deg) scale(1.035)}
+.arrival header{transition:opacity .24s}
+.crossing header{opacity:0;pointer-events:none}
+.crossing .beyond{opacity:1;transform:scale(1.36)}
+.crossing .door{animation:through .95s cubic-bezier(.7,0,.3,1) forwards}
+.crossing .door:after{box-shadow:inset 0 0 0 14px #ffffffcf,inset 0 0 45px white}
+@keyframes through{45%{opacity:1;box-shadow:0 0 48px white}100%{transform:translate(-50%,-50%) scale(4);opacity:0;filter:blur(4px)}}
+.arrival:after{content:"";background:#edf4ff;opacity:0;transition:opacity .38s .52s}
+.crossing:after{opacity:1}
+.door .rim{
+ position:absolute;inset:-1px;z-index:3;border-radius:inherit;pointer-events:none;
+ filter:drop-shadow(0 0 3px white) drop-shadow(0 0 9px #fff9ee) drop-shadow(0 0 19px #ffe7c7);
+}
+.door .rim:before,.door .rim:after{
+ content:"";position:absolute;inset:0;border-radius:inherit;padding:clamp(4px,.34vw,7px);
+ background:conic-gradient(from var(--beam,-.8rad),white,white 10deg,#fff9ecaa 26deg,transparent 53deg 148deg,#fff8 180deg,transparent 212deg 307deg,#fff9ecaa 334deg,white 350deg);
+ mask:linear-gradient(white 0 0) content-box,linear-gradient(white 0 0);mask-composite:exclude;
+}
+.door .rim:after{padding:12px;filter:blur(3px);opacity:.3}
+@media(max-width:900px){.arrival .door{width:min(40vw,37dvh)}}
+@media(max-width:700px){.arrival nav{display:none}.arrival header{left:5%;right:5%}.arrival .door{width:min(62vw,35dvh);height:min(55dvh,118vw)}}
+@media(max-height:520px) and (orientation:landscape){.arrival .door{width:36dvh;height:60%}.arrival nav{display:none}}
+@media(prefers-reduced-motion:reduce){.arrival *{animation:none!important;transition:none!important}.arrival:after{transition:opacity .3s}}
+

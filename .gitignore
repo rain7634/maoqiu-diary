@@ -1,0 +1,40 @@
+# ===== 敏感数据：绝对禁止入库 =====
+# 本地 SQLite 数据库（账号、设备、门店、配对资料）
+garden.sqlite
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+
+# 环境变量与密钥
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+secrets/
+
+# 商户账号文档 / 抓取到的登录资料
+*一件代发*.md
+*账号*.md
+*密码*.md
+
+# ===== 依赖、构建与运行产物 =====
+node_modules/
+_site/
+*.log
+npm-debug.log*
+
+# ===== 开发/测试产物（体积大，非线上运行所需） =====
+scripts/shots/
+scripts/h3_test/
+scripts/*.log
+*.miora
+
+# ===== 系统与编辑器 =====
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
