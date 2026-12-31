@@ -60,7 +60,8 @@ git push origin main
 
 ## 安卓 APP（APK）
 
-- 发布页面：<https://github.com/rain7634/maoqiu-diary/releases/tag/v1.3.1>
-- 直接下载：<https://github.com/rain7634/maoqiu-diary/releases/download/v1.3.1/maoqiu-1.3.1-final-debug.apk>
-- v1.3.1 附件：`maoqiu-1.3.1-final-debug.apk`（约 60 MB，versionName 1.3.1，调试签名，内置网页资源；SHA-256 `e4783b9db52bcdd54ec7c3ab247c55fda0bd7d460a2ff8362a4d341cbd06e2d4`）。
-- APK 不随 Pages 发布：每次发版在 GitHub 仓库 Releases 新建标签（如 `v1.3.2`）并上传新的 APK 附件即可。调试签名仅适合内测/直接安装，上架应用商店需正式签名包。
+- 最新发布（frost3）：<https://github.com/rain7634/maoqiu-diary/releases/tag/v1.3.1-frost3>
+- 直接下载：<https://github.com/rain7634/maoqiu-diary/releases/download/v1.3.1-frost3/maoqiu-1.3.1-frost3-debug.apk>
+- frost3 附件：`maoqiu-1.3.1-frost3-debug.apk`（61,966,319 字节，versionName 1.3.1，调试签名，内置网页资源；SHA-256 `2e539b1506bc47ca7577b665d58632b24cd3a060496e1178e8429d7bca855502`）。
+- 旧版（final）：<https://github.com/rain7634/maoqiu-diary/releases/tag/v1.3.1>（`maoqiu-1.3.1-final-debug.apk`，已保留）。
+- APK 不随 Pages 发布：每次发版在 GitHub 仓库 Releases 新建标签并上传新的 APK 附件即可。调试签名仅适合内测/直接安装，上架应用商店需正式签名包。
