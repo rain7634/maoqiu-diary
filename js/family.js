@@ -62,15 +62,15 @@ document.addEventListener('change',async e=>{
 Views.family=p=>{
  const author=st().settings.caregiver||''
  const hand=Life.events(p).filter(e=>(e.source==='user'||e.source==='preview')&&e.date===S.today()&&!['日记','纪念日'].includes(e.label)).slice(0,4)
- return `<div class="life"><h1>家庭与数据</h1><section class="vault"><h2>今天谁在照顾${E(p.name)}？</h2>
+ return `<div class="life family-page"><h1>家庭与数据</h1><section class="vault"><h2>今天谁在照顾${E(p.name)}？</h2>
  <p>共用这台设备时，切换署名即可交接。署名适用于所有宠物的新记录，所有使用者都能查看及修改本机资料。</p>
  <form data-form="author" class="life-row"><input name="name" maxlength="16" placeholder="照护人昵称（可留空）" value="${E(author)}" list="members"><datalist id="members">${[...new Set(S.tables.flatMap(k=>st()[k].map(r=>r.author)).filter(Boolean))].map(n=>`<option value="${E(n)}">`).join('')}</datalist><button class="btn btn-primary">保存署名</button></form>
  ${hand.map(e=>`<p>${E(e.author||'未署名')}　${E(e.label)} · ${E(e.title)}</p>`).join('')||'<p>今天还没有新的照护记录。</p>'}</section>
  <section class="vault"><h2>${E(p.name)}的资料</h2><p>备份含手帐原图、档案、照护记录、报告图片、提醒和分身回忆。咨询、订单和接口设置不包含在内。文件未加密，请妥善保管。</p>
- <div class="quiet-links"><button data-action="backup">下载备份</button><button data-action="memoir">导出文字手账</button></div>
+ <div class="quiet-links"><button data-action="backup">保存完整备份</button><button data-action="memoir">导出文字手账</button></div>
  <details><summary>纪念模式</summary><p>暂停这只宠物的提醒，打开应用时先显示回忆。所有记录都会保留，可随时恢复。</p><button class="btn" data-action="memorial">${p.memorial?'恢复日常模式':'开启纪念模式'}</button></details>
- <details><summary>从备份恢复</summary><p>请选择自己保存的 JSON 文件（最大 512 MB），导入将创建独立副本。</p><input id="restoreFile" type="file" accept=".json"></details></section>
- <section class="vault"><h2>隐私与连接</h2><p>资料保存在当前浏览器。清理浏览器数据或更换设备前请先备份。${st().settings.aiEndpoint?'咨询接口已设置。':'当前使用本地示例回答。'}</p>
+ <details><summary>从备份恢复为副本</summary><p>请选择自己保存的 JSON 文件（最大 512 MB），导入将创建独立副本。</p><input id="restoreFile" type="file" accept=".json"></details></section>
+ <section class="vault"><h2>隐私与连接</h2><p>资料仅保存在当前浏览器。清理浏览器数据或换设备前，请先备份。${st().settings.aiEndpoint?'咨询接口已设置。':'当前使用本地示例回答。'}</p>
  <div class="quiet-links"><button data-action="ai-config">咨询权限</button><a href="#/companion">分身配对</a><a href="#/merchant">门店设置</a></div></section></div>`
 }
 A.memorial=()=>{const p=P();p.memorial=!p.memorial;S.save();render();UI.toast(p.memorial?'已暂停提醒':'已恢复提醒')}

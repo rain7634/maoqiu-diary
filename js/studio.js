@@ -8,7 +8,7 @@ const pending=p=>db().reminders.filter(r=>r.petId===p.id&&!r.done&&r.source!=='d
 function bars(p){
  const log=logs(p),days=Array.from({length:7},(_,i)=>Seed.daysAgo(6-i))
  const counts=days.map(d=>log.filter(e=>e.date===d).length)
- return '<div class="pulse-bars">'+counts.map((v,i)=>'<div title="'+days[i]+'"><small>'+v+'</small><i style="height:'+Math.max(2,54*v/Math.max(1,...counts))+'px"></i>'+days[i].slice(-2)+'</div>').join('')+'</div>'
+ return '<div class="pulse-bars">'+counts.map((v,i)=>'<div title="'+days[i]+'"><small>'+v+'</small><i style="height:'+Math.max(2,42*v/Math.max(1,...counts))+'px"></i>'+days[i].slice(-2)+'</div>').join('')+'</div>'
 }
 function careWeek(p){
  const days=Array.from({length:7},(_,i)=>Seed.daysAgo(6-i))
@@ -28,9 +28,19 @@ function panels(p){
 }
 const health=V.ai
 V.ai=p=>health(p)+PetDetails.analytics(p)+panels(p)+careWeek(p)
-V.today=p=>`<section class="overview"><header><span>${S.today().replaceAll('-',' / ')}　·　${E(p.name)}</span><h1>今日概况</h1></header>
-<div class="outlook"><a class="ice" href="#/checkin">打卡记录　↗<strong>${today(p).length} <small>次</small></strong>近七天 ${bars(p)}</a>
-<div class="ice smoke"><h3>今日足迹</h3><p>${status(p)}</p>${link('checkin','去打卡')}　${link('home','翻手账')}</div></div>${panels(p)}</section>`
+V.today=p=>{
+ const rows=today(p)
+ const entries=rows.map(e=>'<li><span>'+E(e.label)+'</span><b>'+E(e.label===e.title?'已记录':e.title)+'</b></li>')
+ return `<section class="overview calm-day" data-day="${S.today()}">
+ <header><span>${S.today().replaceAll('-',' / ')}　·　${E(p.name)}</span><h1>今日概况</h1></header>
+ <div class="outlook">
+ <a class="ice visits" href="#/checkin"><span>${UI.icon('calendar')} 今日打卡</span><strong>${rows.length} <small>次</small></strong><div class="trend">近七天</div>${bars(p)}</a>
+ <section class="ice trail"><h3>今日足迹</h3>
+ ${entries.length?'<ul>'+entries.slice(0,3).join('')+'</ul>'+(entries.length>3?'<details><summary>其余 '+(entries.length-3)+' 条</summary><ul>'+entries.slice(3).join('')+'</ul></details>':''):'<p>今天还没有记录。可以从一次喂食或一张照片开始。</p>'}
+ <div><a href="#/checkin">${'去打卡'}</a><a href="#/home">翻手账</a></div></section>
+ </div>${panels(p)}</section>`
+}
+
 function expand(p,k,title){
  const open=document.querySelector('#view details[data-inline="'+k+'"][open]')
  return '<details class="inline-log" data-inline="'+k+'" '+(open?'open':'')+'><summary>'+title+' · '+logs(p).filter(e=>e.route===k).length+' 条</summary>'+V[k](p).replace(/<header[\s\S]*?<\/header>/,'')+'</details>'
@@ -42,7 +52,7 @@ V.checkin=p=>`<section class="quick"><h1>打卡记录</h1><p>${E(p.name)}　·�
 A.express=b=>{S.saveMood(P().id,S.today(),b.dataset.key,S.todayMood(P().id)?.note);render();UI.toast('今日心情已更新')}
 A.tend=b=>{S.addCare(P().id,{date:S.today(),type:b.textContent==='喂食'?'feed':'care',item:b.textContent});render();UI.toast('已记录'+b.textContent)}
 V.profile=p=>`<section class="folio"><div><div class="tabs-pet">${db().pets.map(r=>`<button data-action="switch-pet" class="ice" data-id="${E(r.id)}" aria-pressed="${p===r}"><canvas width="420" height="380" data-companion="${E(r.id)}"></canvas>${E(r.name)}</button>`).join('')}<button class="ice" data-action="open-pet-modal">＋ 新增</button></div>
-<canvas tabindex="0" aria-label="拖动或方向键旋转宠物" id="turntable" width="1040" height="800"></canvas><center>拖动旋转　·　滚轮缩放　<button class="btn" id="resetPose">复位</button></center></div>
+<canvas tabindex="0" aria-label="拖动或方向键旋转宠物" id="turntable" width="1040" height="800"></canvas><div class="pose-tools"><span>拖动旋转</span><button aria-label="缩小宠物" data-scale="-1">−</button><button id="resetPose">复位</button><button aria-label="放大宠物" data-scale="1">＋</button></div></div>
 ${V.profileInfo(p)}</section>`
 function mount(p,route){
  if(route==='recipe'&&window.householdPreview){
@@ -71,7 +81,9 @@ function mount(p,route){
  cv.onpointerdown=e=>{drag=e;cv.setPointerCapture(e.pointerId)}
  cv.onlostpointercapture=()=>drag=null
  cv.onpointermove=e=>{if(!drag)return;yaw+=(e.clientX-drag.clientX)*.014;pitch-=(e.clientY-drag.clientY)*.012;drag=e;draw()}
- cv.onwheel=e=>{e.preventDefault();z=Math.min(1.35,Math.max(.6,z-e.deltaY*.001));draw()}
+ const zoom=delta=>{z=Math.min(1.35,Math.max(.6,z+delta));draw()}
+ cv.onwheel=e=>{if(e.ctrlKey)return;e.preventDefault();zoom(-e.deltaY*.001)}
+ document.querySelectorAll(".pose-tools [data-scale]").forEach(b=>b.onclick=()=>zoom(.12*Number(b.dataset.scale)))
  cv.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();yaw+=.2*((e.key==='ArrowRight')-(e.key==='ArrowLeft'));pitch+=.2*((e.key==='ArrowDown')-(e.key==='ArrowUp'));draw()}}
  document.querySelector('#resetPose').onclick=()=>{yaw=-.45;pitch=0;z=1;draw()};draw()
 }

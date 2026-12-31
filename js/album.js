@@ -158,18 +158,18 @@ function spreads(p){
  }
  const ctx=canvas().getContext('2d');ctx.font='46px '+hand
  for(const rows of groups.values()){
- const lines=[],photos=rows.flatMap(assets)
+ const lines=[],breaks=new Set(),photos=rows.flatMap(assets)
  for(const r of rows)if(r.text){
- if(lines.length)lines.push('')
+ if(lines.length){breaks.add(lines.length-1);breaks.add(lines.length);lines.push('')}
  let line=''
  for(const ch of r.text){
- if(ch==='\n'||ctx.measureText(line+ch).width>920){lines.push(line);line=''}
+ if(ch==='\n'||ctx.measureText(line+ch).width>920){if(ch==='\n')breaks.add(lines.length);lines.push(line);line=''}
  if(ch!=='\n')line+=ch
  }
  lines.push(line)
  }
  for(let i=0;i<Math.max(1,lines.length/13,photos.length/4);i++)
- pages.push({date:rows[0].date,rows,lines:lines.slice(i*13,i*13+13),photos:photos.slice(i*4,i*4+4),part:i})
+ pages.push({date:rows[0].date,rows,words:lines.slice(i*13,i*13+13).map((line,j)=>line+(breaks.has(i*13+j)?'\n':'')).join(''),lines:lines.slice(i*13,i*13+13),photos:photos.slice(i*4,i*4+4),part:i})
  }
  return pages
 }
@@ -281,8 +281,18 @@ function mount(p,pages,n,animate){
  const board=$('#binder canvas'),c=board.getContext('2d',{alpha:false}),binder=$('#binder')
  let img,drag,turning=false
  function meta(){
+ let words=root.querySelector('.page-words')
+ if(!words){
+   words=document.createElement('section')
+   words.className='page-words'
+   words.setAttribute('aria-label','本页文字')
+   words.setAttribute('aria-live','polite')
+   root.append(words)
+ }
+ words.textContent=pages[n].words||''
+ words.hidden=!words.textContent
  pos.set(p.id,n);$('.jmonth').textContent=n?pages[n].date.slice(0,7).replace('-',' / '):'卷首'
- $('.pager span').textContent=(n?pages[n].date.replaceAll('-',' . '):'扉页')+'　'+(n+1)+' / '+pages.length
+ $('.pager span').textContent=(n?pages[n].date.replaceAll('-',' . '):'扉页')+(matchMedia('(max-width:760px) and (orientation:portrait)').matches?'\n':'　')+(n+1)+' / '+pages.length
  $('[data-book=prev]').disabled=!n;$('[data-book=next]').disabled=n===pages.length-1
  board.setAttribute('aria-label',n?pages[n].date+' '+pages[n].lines.join(' '):p.name+'的成长手帐')
  }
