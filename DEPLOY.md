@@ -60,8 +60,8 @@ git push origin main
 
 ## 安卓 APP（APK）
 
-- 最新发布（frost3）：<https://github.com/rain7634/maoqiu-diary/releases/tag/v1.3.1-frost3>
-- 直接下载：<https://github.com/rain7634/maoqiu-diary/releases/download/v1.3.1-frost3/maoqiu-1.3.1-frost3-debug.apk>
-- frost3 附件：`maoqiu-1.3.1-frost3-debug.apk`（61,966,319 字节，versionName 1.3.1，调试签名，内置网页资源；SHA-256 `2e539b1506bc47ca7577b665d58632b24cd3a060496e1178e8429d7bca855502`）。
-- 旧版（final）：<https://github.com/rain7634/maoqiu-diary/releases/tag/v1.3.1>（`maoqiu-1.3.1-final-debug.apk`，已保留）。
+- 最新发布（diary-cat，新应用图标「看手帐的猫」）：<https://github.com/rain7634/maoqiu-diary/releases/tag/v1.3.1-diary-cat>
+- 直接下载：<https://github.com/rain7634/maoqiu-diary/releases/download/v1.3.1-diary-cat/maoqiu-1.3.1-diary-cat-debug.apk>
+- diary-cat 附件：`maoqiu-1.3.1-diary-cat-debug.apk`（61,999,959 字节，versionName 1.3.1，调试签名，内置网页资源；SHA-256 `895f25a66cae06b3c176cb8c73a3f25d326f0a141f9ec08a567dafeb666649c2`）。
+- 历史版本：`v1.3.1-frost3`（frost 玻璃图标版）、`v1.3.1`（final 版）保留在同一 Releases 列表。
 - APK 不随 Pages 发布：每次发版在 GitHub 仓库 Releases 新建标签并上传新的 APK 附件即可。调试签名仅适合内测/直接安装，上架应用商店需正式签名包。
