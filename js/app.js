@@ -74,7 +74,7 @@
       link.href=location.href.split(/[?#]/)[0]+(sample?'?preview=0':'?preview=1')+location.hash
       link.textContent=sample?'示例家庭 · 切回个人档案':'查看完整示例 ↗'
       const host=viewEl.querySelector('.page-head,.shelf,.life-cover h1,.life-cover h2')||viewEl
-      host===viewEl?host.prepend(link):host.append(link)
+      if(route==='today'){link.textContent=sample?'示例家庭':'查看示例';link.title=sample?'切回个人档案':'查看完整示例';viewEl.querySelector('.calm-day header span').append(link)}else host===viewEl?host.prepend(link):host.append(link)
     }
     if(route==='entry')mountEntry(pet);
     Garden.cards(); Studio.mount(pet,route);

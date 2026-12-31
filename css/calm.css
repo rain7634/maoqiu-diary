@@ -551,3 +551,48 @@ body:not(.route-entry,.route-avatar) .app :is(.sidebar,.pet-switch,.top-btn),
   background-color:#f6f9f8;backdrop-filter:none;-webkit-backdrop-filter:none;
  }
 }
+
+
+/* Today: open title, portrait between two cards, three separate metrics. */
+#view .calm-day.calm-day>header{
+ width:fit-content;max-width:100%;padding:0;background:none;border:none;
+ box-shadow:none;backdrop-filter:none;overflow-wrap:anywhere;color:#212427
+}
+#view .calm-day>header h1{margin:12px 0 0;color:#202126;font-size:clamp(38px,4.3vw,66px);line-height:1.2;letter-spacing:-.045em}
+#view .calm-day .readings{
+ background:none;box-shadow:none;border:none;backdrop-filter:none;overflow:visible;
+ gap:clamp(12px,1.2vw,22px);margin:0
+}
+#view .calm-day .readings::before,#view .calm-day .readings::after{display:none}
+#view .calm-day .readings .ice,#view .calm-day .outlook>.ice{
+ border-radius:clamp(20px,2vw,32px);border:1px solid #ffffffbd;
+ background:linear-gradient(135deg,#ffffffe0,#f6f7f9b5);backdrop-filter:blur(22px) saturate(115%);
+ box-shadow:inset 0 2px 3px #fff, inset 0 -3px 6px #74869212,0 10px 24px -14px #34433f42;
+ color:#293835;padding:clamp(18px,1.8vw,32px)
+}
+#view .calm-day .ice strong{font-size:clamp(32px,3.3vw,50px);font-weight:450;margin:12px 0}
+#view .calm-day .trail>div a{background:none;color:#22594d;box-shadow:none;min-height:30px;padding:0;flex:none}
+#view .calm-day .trail>div{gap:18px}
+#view .calm-day .trail>div a::after{content:'↗';margin-left:6px}
+@media(min-width:961px){
+ body[data-view=today] .app #view{padding:1vh 3vw 4vh}
+ #view .calm-day{min-height:calc(95dvh - 100px);gap:24px}
+ #view .calm-day .outlook{align-items:center;margin:0}
+ #view .calm-day .outlook>.ice{width:clamp(240px,24%,370px)}
+ #view .calm-day .readings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ #view .calm-day .visits .pulse-bars{margin-top:20px}
+}
+@media(max-width:960px){
+ #view .calm-day .outlook{margin-top:24vh}
+ #view .calm-day .readings .ice{padding:15px}
+ #view .calm-day .ice strong{font-size:28px}
+ #view .calm-day>header h1{font-size:32px;margin-top:4px}
+}
+#view .overview.calm-day .readings:not(.ice){
+ background:transparent;box-shadow:none;border:0;backdrop-filter:none;-webkit-backdrop-filter:none
+}
+@media(max-width:760px){
+ #view .calm-day.calm-day>header{border-radius:18px;background:#ffffffb8;backdrop-filter:blur(16px);padding:8px 14px}
+ #view .calm-day .outlook{margin-top:27dvh}
+ #view .calm-day .outlook>.ice{background:linear-gradient(135deg,#ffffffef,#f7f9f9cf)}
+}

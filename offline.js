@@ -1,4 +1,4 @@
-const version='maoqiu-shell-131-glass3',files=["css/calm.css","js/calm.js","js/household.js","js/listed.js","js/market.js","js/details.js","js/studio.js","css/studio.css","assets/studio.png","assets/hero-landscape.webp","assets/portal-world.webp","css/obsidian.css","js/optics.js","css/album.css","js/album.js","js/album-art.js","css/jungle.css","js/portal.js","css/portal.css",
+const version='maoqiu-shell-134-portrait',files=["css/calm.css","js/calm.js","js/household.js","js/listed.js","js/market.js","js/details.js","js/studio.js","css/studio.css","assets/studio.png","assets/hero-landscape.webp","assets/portal-world.webp","css/obsidian.css","js/optics.js","css/album.css","js/album.js","js/album-art.js","css/jungle.css","js/portal.js","css/portal.css",
   "css/styles.css",
   "js/seed.js",
   "js/store.js",

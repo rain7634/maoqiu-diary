@@ -34,7 +34,7 @@ V.today=p=>{
  return `<section class="overview calm-day" data-day="${S.today()}">
  <header><span>${S.today().replaceAll('-',' / ')}　·　${E(p.name)}</span><h1>今日概况</h1></header>
  <div class="outlook">
- <a class="ice visits" href="#/checkin"><span>${UI.icon('calendar')} 今日打卡</span><strong>${rows.length} <small>次</small></strong><div class="trend">近七天</div>${bars(p)}</a>
+ <a class="ice visits" href="#/checkin"><span>打卡记录　↗</span><strong>${rows.length} <small>次</small></strong><div class="trend">近七天</div>${bars(p)}</a>
  <section class="ice trail"><h3>今日足迹</h3>
  ${entries.length?'<ul>'+entries.slice(0,3).join('')+'</ul>'+(entries.length>3?'<details><summary>其余 '+(entries.length-3)+' 条</summary><ul>'+entries.slice(3).join('')+'</ul></details>':''):'<p>今天还没有记录。可以从一次喂食或一张照片开始。</p>'}
  <div><a href="#/checkin">${'去打卡'}</a><a href="#/home">翻手账</a></div></section>
